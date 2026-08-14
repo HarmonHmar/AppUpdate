@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Name - Official Download</title>
+    <title>App Name - Official Download & Open</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
@@ -30,7 +30,7 @@
             position: relative;
         }
 
-        /* --- ANIMATED BACKGROUND GLOWING ORBS (For Glass Effect) --- */
+        /* --- ANIMATED BACKGROUND GLOWING ORBS --- */
         .bg-orb {
             position: absolute;
             border-radius: 50%;
@@ -91,10 +91,10 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- HERO SECTION (Logo & Title) --- */
+        /* --- HERO SECTION --- */
         .hero {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 25px;
         }
 
         .app-logo {
@@ -132,27 +132,55 @@
             margin-top: 8px;
         }
 
-        /* --- DOWNLOAD BUTTON --- */
+        /* --- BUTTONS WRAPPER --- */
         .download-wrapper {
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
             margin: 25px 0 35px 0;
         }
 
+        /* --- OPEN APP GLASS BUTTON --- */
+        .btn-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(144, 224, 239, 0.4);
+            color: #90e0ef;
+            padding: 16px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-open:hover {
+            background: rgba(144, 224, 239, 0.25);
+            color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 119, 182, 0.3);
+        }
+
+        /* --- DOWNLOAD APK BUTTON --- */
         .btn-download {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: linear-gradient(135deg, #0077b6, #00b4d8);
             color: #ffffff;
-            padding: 16px 38px;
-            font-size: 1.1rem;
+            padding: 16px 32px;
+            font-size: 1.05rem;
             font-weight: 600;
             text-decoration: none;
             border-radius: 50px;
             box-shadow: 0 10px 25px rgba(0, 180, 216, 0.4);
             transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
         }
 
         .btn-download:hover {
@@ -162,7 +190,6 @@
         }
 
         .btn-download i {
-            font-size: 1.3rem;
             animation: bounce 2s infinite;
         }
 
@@ -172,7 +199,7 @@
             60% { transform: translateY(-3px); }
         }
 
-        /* --- GLASS CARDS (What's New & Features) --- */
+        /* --- GLASS CARDS --- */
         .glass-card {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -261,7 +288,7 @@
         @media (max-width: 600px) {
             .container { padding: 25px 18px; }
             .app-name { font-size: 1.8rem; }
-            .btn-download { width: 100%; justify-content: center; }
+            .btn-open, .btn-download { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -277,18 +304,25 @@
         
         <!-- HERO SECTION -->
         <div class="hero">
-            <!-- REPLACE WITH YOUR LOGO URL -->
+            <!-- 1. CHANGE THIS TO YOUR LOGO URL -->
             <img src="https://via.placeholder.com/150/0077b6/ffffff?text=App+Logo" alt="App Logo" class="app-logo">
             <h1 class="app-name">My Awesome App</h1>
             <span class="version-badge"><i class="fa-solid fa-code-branch"></i> Version 1.2.0</span>
         </div>
 
-        <!-- DOWNLOAD BUTTON -->
+        <!-- DOWNLOAD & OPEN APP BUTTONS -->
         <div class="download-wrapper">
-            <!-- REPLACE WITH YOUR DIRECT APK DOWNLOAD LINK -->
+            
+            <!-- 2. OPEN APP BUTTON: Replace 'myapp' and 'com.mycompany.myapp' -->
+            <a href="intent://open#Intent;scheme=myapp;package=com.mycompany.myapp;end" class="btn-open">
+                <i class="fa-solid fa-mobile-screen-button"></i> Open App
+            </a>
+
+            <!-- 3. DOWNLOAD APK BUTTON: Replace with your actual APK link -->
             <a href="YOUR_APK_DOWNLOAD_LINK_HERE" class="btn-download" download>
                 <i class="fa-solid fa-download"></i> Download APK
             </a>
+
         </div>
 
         <!-- WHAT'S NEW SECTION -->
@@ -300,7 +334,7 @@
                 <li>Added Google Drive PDF Viewer support.</li>
                 <li>Instant WhatsApp messaging integration.</li>
                 <li>New glassmorphism UI & smooth backpress controls.</li>
-                <li>Fixed minor bugs and improved load speed.</li>
+                <li>Fixed minor bugs and improved performance.</li>
             </ul>
         </div>
 
